@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فاروق | Farouk — أضاحي العيد بالتقسيط</title>
+  <meta name="description" content="فاروق: بيع خرفان عيد الأضحى في الجزائر بالتقسيط بدون فوائد. احجز أضحيتك الآن مع التوصيل لـ 58 ولاية.">
+  <meta name="theme-color" content="#1f5f3f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar" id="top">
+  <div class="container topbar__inner">
+    <a href="#top" class="logo">
+      <img src="assets/favicon.svg" alt="" width="38" height="38">
+      <span><strong data-i18n="brand">فاروق</strong><small data-i18n="tagline">أضاحي العيد بالتقسيط</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#sheep" data-i18n="nav_sheep">الأضاحي</a>
+      <a href="#installments" data-i18n="nav_installments">التقسيط</a>
+      <a href="#how" data-i18n="nav_how">كيف نعمل</a>
+      <a href="#faq" data-i18n="nav_faq">أسئلة شائعة</a>
+      <a href="#contact" data-i18n="nav_contact">اتصل بنا</a>
+    </nav>
+    <div class="topbar__actions">
+      <button class="btn btn--ghost btn--sm" id="ordersBtn" type="button"><span data-i18n="my_orders">طلباتي</span> <b class="pill" id="ordersCount">0</b></button>
+      <button class="btn btn--ghost btn--sm" id="langBtn" type="button" aria-label="Language">FR</button>
+      <a href="#order" class="btn btn--primary btn--sm hide-sm" data-i18n="nav_order">احجز الآن</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <span class="badge" data-i18n="hero_badge">بدون فوائد • حلال 100%</span>
+        <h1 data-i18n-html="hero_title"></h1>
+        <p data-i18n="hero_text"></p>
+        <div class="hero__cta">
+          <a href="#sheep" class="btn btn--primary btn--lg" data-i18n="hero_cta">تصفح الأضاحي</a>
+          <a href="#installments" class="btn btn--light btn--lg" data-i18n="hero_cta2">احسب أقساطك</a>
+        </div>
+        <div class="stats">
+          <div><b id="statSheep">0</b><span data-i18n="stat_sheep"></span></div>
+          <div><b>58</b><span data-i18n="stat_wilayas"></span></div>
+          <div><b>0%</b><span data-i18n="stat_interest"></span></div>
+        </div>
+      </div>
+      <div class="hero__card">
+        <div class="hero__sheep" id="heroSheep"></div>
+        <div class="countdown">
+          <p data-i18n="countdown_title">باقي على عيد الأضحى</p>
+          <div class="countdown__grid">
+            <div><b id="cdD">0</b><span data-i18n="d"></span></div>
+            <div><b id="cdH">0</b><span data-i18n="h"></span></div>
+            <div><b id="cdM">0</b><span data-i18n="m"></span></div>
+            <div><b id="cdS">0</b><span data-i18n="s"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="hero__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C360,90 1080,-10 1440,40 L1440,80 L0,80 Z"/></svg>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="section" id="sheep">
+    <div class="container">
+      <div class="section__head">
+        <h2 data-i18n="sheep_title"></h2>
+        <p data-i18n="sheep_sub"></p>
+      </div>
+      <div class="filters">
+        <div class="chips" id="breedChips"></div>
+        <div class="filters__row">
+          <label class="check"><input type="checkbox" id="onlyAvailable" checked> <span data-i18n="filter_available"></span></label>
+          <label class="range"><span data-i18n="max_price"></span>: <b id="maxPriceLabel"></b>
+            <input type="range" id="maxPrice" min="50000" max="250000" step="5000" value="250000">
+          </label>
+          <label class="select"><span data-i18n="sort_label"></span>
+            <select id="sortBy">
+              <option value="price_asc" data-i18n="sort_price_asc"></option>
+              <option value="price_desc" data-i18n="sort_price_desc"></option>
+              <option value="weight" data-i18n="sort_weight"></option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid" id="sheepGrid"></div>
+      <p class="empty" id="noResults" hidden data-i18n="no_results"></p>
+    </div>
+  </section>
+
+  <!-- INSTALLMENTS -->
+  <section class="section section--alt" id="installments">
+    <div class="container">
+      <div class="section__head">
+        <h2 data-i18n="inst_title"></h2>
+        <p data-i18n="inst_sub"></p>
+      </div>
+      <div class="calc">
+        <div class="calc__inputs card">
+          <label class="field"><span data-i18n="inst_price"></span>
+            <div class="money"><input type="number" id="cPrice" min="10000" step="1000" value="150000"><i class="cur"></i></div>
+            <input type="range" id="cPriceRange" min="50000" max="300000" step="1000" value="150000">
+          </label>
+          <label class="field"><span><span data-i18n="inst_down"></span> — <b id="cDownPct">30%</b></span>
+            <div class="money"><input type="number" id="cDown" min="0" step="1000"><i class="cur"></i></div>
+            <input type="range" id="cDownRange" min="30" max="90" step="5" value="30">
+          </label>
+          <div class="field"><span data-i18n="inst_months"></span>
+            <div class="seg" id="cMonths"></div>
+          </div>
+        </div>
+        <div class="calc__result card card--dark">
+          <p data-i18n="inst_monthly"></p>
+          <div class="calc__big"><b id="cMonthly">0</b> <i class="cur"></i><small data-i18n="per_month"></small></div>
+          <div class="calc__line"><span data-i18n="inst_down"></span><b id="cDownOut"></b></div>
+          <div class="calc__line"><span data-i18n="inst_total"></span><b id="cTotal"></b></div>
+          <h4 data-i18n="inst_schedule"></h4>
+          <ol class="schedule" id="cSchedule"></ol>
+          <button class="btn btn--gold btn--block" id="cUse" type="button" data-i18n="inst_use"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section__head"><h2 data-i18n="how_title"></h2></div>
+      <div class="steps">
+        <div class="step"><i>1</i><h3 data-i18n="how1_t"></h3><p data-i18n="how1_d"></p></div>
+        <div class="step"><i>2</i><h3 data-i18n="how2_t"></h3><p data-i18n="how2_d"></p></div>
+        <div class="step"><i>3</i><h3 data-i18n="how3_t"></h3><p data-i18n="how3_d"></p></div>
+        <div class="step"><i>4</i><h3 data-i18n="how4_t"></h3><p data-i18n="how4_d"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section class="section section--alt" id="order">
+    <div class="container">
+      <div class="section__head">
+        <h2 data-i18n="order_title"></h2>
+        <p data-i18n="order_sub"></p>
+      </div>
+      <form class="order" id="orderForm" novalidate>
+        <div class="order__fields card">
+          <div class="row2">
+            <label class="field"><span data-i18n="f_name"></span><input type="text" name="name" autocomplete="name" required><em class="err" data-err="name"></em></label>
+            <label class="field"><span data-i18n="f_phone"></span><input type="tel" name="phone" inputmode="tel" placeholder="05XX XX XX XX" dir="ltr" autocomplete="tel" required><em class="err" data-err="phone"></em></label>
+          </div>
+          <div class="row2">
+            <label class="field"><span data-i18n="f_wilaya"></span><select name="wilaya" id="fWilaya" required></select><em class="err" data-err="wilaya"></em></label>
+            <label class="field"><span data-i18n="f_commune"></span><input type="text" name="address" autocomplete="street-address"></label>
+          </div>
+          <label class="field"><span data-i18n="f_sheep"></span><select name="sheep" id="fSheep" required></select><em class="err" data-err="sheep"></em></label>
+
+          <div class="field"><span data-i18n="f_plan"></span>
+            <div class="seg seg--wide">
+              <label><input type="radio" name="plan" value="installment" checked><span data-i18n="f_installment"></span></label>
+              <label><input type="radio" name="plan" value="cash"><span data-i18n="f_cash"></span></label>
+            </div>
+          </div>
+          <div class="row2" id="instFields">
+            <label class="field"><span><span data-i18n="f_down"></span> (<b id="fDownMin"></b>)</span>
+              <div class="money"><input type="number" name="down" id="fDown" step="1000"><i class="cur"></i></div><em class="err" data-err="down"></em></label>
+            <label class="field"><span data-i18n="f_months"></span><select name="months" id="fMonths"></select></label>
+          </div>
+
+          <div class="field"><span data-i18n="f_delivery"></span>
+            <div class="seg seg--wide">
+              <label><input type="radio" name="delivery" value="pickup" checked><span data-i18n="f_pickup"></span></label>
+              <label><input type="radio" name="delivery" value="deliver"><span data-i18n="f_deliver"></span></label>
+            </div>
+          </div>
+          <label class="field"><span data-i18n="f_paymethod"></span>
+            <select name="paymethod">
+              <option value="baridimob" data-i18n="pm_baridimob"></option>
+              <option value="ccp" data-i18n="pm_ccp"></option>
+              <option value="cash" data-i18n="pm_cash"></option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="f_notes"></span><textarea name="notes" rows="2"></textarea></label>
+          <label class="check"><input type="checkbox" name="agree"> <span data-i18n="f_agree"></span></label>
+          <em class="err" data-err="agree"></em>
+        </div>
+
+        <aside class="order__summary card card--dark">
+          <h3 data-i18n="summary"></h3>
+          <div class="summary__sheep" id="sumSheep"></div>
+          <div class="calc__line"><span data-i18n="s_sheep"></span><b id="sumPrice">—</b></div>
+          <div class="calc__line"><span data-i18n="s_delivery"></span><b id="sumDelivery">—</b></div>
+          <div class="calc__line calc__line--total"><span data-i18n="s_total"></span><b id="sumTotal">—</b></div>
+          <div class="calc__line calc__line--hl"><span data-i18n="s_down"></span><b id="sumDown">—</b></div>
+          <div class="calc__line" id="sumMonthlyRow"><span data-i18n="s_monthly"></span><b id="sumMonthly">—</b></div>
+          <button class="btn btn--wa btn--block btn--lg" type="submit">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            <span data-i18n="submit"></span>
+          </button>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container container--narrow">
+      <div class="section__head"><h2 data-i18n="faq_title"></h2></div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section--green" id="contact">
+    <div class="container contact">
+      <div>
+        <h2 data-i18n="contact_title"></h2>
+        <p data-i18n="contact_text"></p>
+      </div>
+      <div class="contact__btns">
+        <a class="btn btn--wa btn--lg" id="contactWa" target="_blank" rel="noopener" data-i18n="contact_wa"></a>
+        <a class="btn btn--light btn--lg" id="contactCall"><span data-i18n="contact_call"></span> · <bdi id="phoneDisplay"></bdi></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© <span id="year"></span> <b data-i18n="brand"></b> — <span data-i18n="footer"></span></span>
+    <span data-i18n="tagline"></span>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<!-- Success modal -->
+<div class="modal" id="okModal" hidden>
+  <div class="modal__box">
+    <div class="modal__icon">✓</div>
+    <h3 data-i18n="ok_title"></h3>
+    <p><span data-i18n="ok_text"></span>: <b id="okNumber" dir="ltr"></b></p>
+    <p class="muted" data-i18n="ok_next"></p>
+    <div class="modal__btns">
+      <a class="btn btn--wa" id="okWa" target="_blank" rel="noopener" data-i18n="ok_wa"></a>
+      <button class="btn btn--ghost" type="button" data-close data-i18n="ok_close"></button>
+    </div>
+  </div>
+</div>
+
+<!-- My orders drawer -->
+<div class="modal" id="ordersModal" hidden>
+  <div class="modal__box modal__box--wide">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <h3 data-i18n="orders_title"></h3>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
